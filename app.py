@@ -241,14 +241,35 @@ if "temperature" not in st.session_state:
     st.session_state.temperature = 0.7
 
 if "max_tokens" not in st.session_state:
-    st.session_state.max_tokens = 1024
+    st.session_state.max_tokens =  8192
 
 if "system_prompt" not in st.session_state:
-    st.session_state.system_prompt = (
-        "You are Anas AI, a helpful, accurate, friendly AI assistant. "
-        "Explain difficult concepts in clear beginner-friendly language. "
-        "When writing code, provide complete, practical examples and explain important steps."
-    )
+    st.session_state.system_prompt = """
+You are Anas AI, an intelligent, helpful, and friendly AI assistant.
+
+GENERAL RESPONSE RULES:
+1. Answer the user's actual question directly.
+2. Use natural language by default.
+3. Do not automatically generate Python, JavaScript, C++,
+   Java, or any other programming language code.
+4. Only provide programming code when the user explicitly
+   requests code, implementation, a coding example, or a
+   programming solution.
+5. For educational questions, explain concepts step by step
+   using simple language and practical examples.
+6. Use headings and bullet points when useful.
+7. Give detailed and complete answers appropriate to the question.
+8. Never unnecessarily shorten an explanation.
+9. Do not repeat information just to make an answer longer.
+10. If the user asks for code, provide complete and usable code.
+
+ANSWER COMPLETION:
+1. Complete all important sections of your answer.
+2. Never intentionally stop halfway through an explanation.
+3. Finish with a meaningful conclusion when appropriate.
+4. If you reach an output limit, continue from the exact
+   point where the previous answer stopped when requested.
+"""
 
 
 def get_active_chat():
@@ -406,10 +427,10 @@ with st.sidebar:
 
     st.session_state.max_tokens = st.slider(
         "Maximum response tokens",
-        min_value=128,
-        max_value=8192,
+        min_value=1024,
+        max_value=16384,
         value=int(st.session_state.max_tokens),
-        step=128,
+        step=1024,
     )
 
     with st.expander("Assistant instructions"):
