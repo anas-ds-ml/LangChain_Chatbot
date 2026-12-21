@@ -576,10 +576,14 @@ if not active_chat["messages"]:
 # 8. DISPLAY MESSAGES
 # =========================================================
 for message in active_chat["messages"]:
-    avatar = "🧑‍💻" if message["role"] == "user" else "✦"
+
+    if message["role"] == "user":
+        avatar = "🧑‍💻"
+    else:
+        avatar = "🤖"
+
     with st.chat_message(message["role"], avatar=avatar):
         st.markdown(message["content"])
-
 # =========================================================
 # 9. INPUT / REGENERATE
 # =========================================================
