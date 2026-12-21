@@ -12,7 +12,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 # =========================================================
 st.set_page_config(
     page_title="Anas AI",
-    page_icon="🤖",
+    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded",
 )
